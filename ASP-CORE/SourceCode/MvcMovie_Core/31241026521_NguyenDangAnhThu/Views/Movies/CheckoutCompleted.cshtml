@@ -1,0 +1,118 @@
+
+@{
+    ViewBag.Title = "Order Submitted";
+}
+
+<style>
+    .order-success-page {
+        min-height: 65vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 15px;
+    }
+
+    .success-card {
+        width: 100%;
+        max-width: 650px;
+        background: #171923;
+        border: 1px solid #303341;
+        border-radius: 18px;
+        padding: 45px 35px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .success-icon {
+        width: 90px;
+        height: 90px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 25px;
+        background: rgba(214, 173, 85, 0.12);
+        border: 2px solid #d6ad55;
+        border-radius: 50%;
+        color: #e5bd68;
+        font-size: 43px;
+    }
+
+    .success-eyebrow {
+        color: #d6ad55;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .success-card h2 {
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .success-message {
+        color: #b9bbc5;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 28px;
+    }
+
+    .success-divider {
+        width: 65px;
+        height: 3px;
+        background: #d6ad55;
+        border-radius: 5px;
+        margin: 0 auto 25px;
+    }
+
+    .success-thankyou {
+        color: #e5bd68;
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    @@media (max-width: 576px) {
+        .success-card {
+            padding: 35px 20px;
+        }
+
+        .success-card h2 {
+            font-size: 26px;
+        }
+
+        .success-message {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="order-success-page">
+    <div class="success-card">
+
+        <div class="success-icon">
+            <i class="bi bi-check-lg"></i>
+        </div>
+
+        <div class="success-eyebrow">
+            CINEMAX · ORDER CONFIRMATION
+        </div>
+
+        <h2>Đặt hàng thành công!</h2>
+
+        <div class="success-divider"></div>
+
+        <p class="success-message">
+            Cảm ơn bạn đã đặt hàng tại CINEMAX.
+            Đơn hàng của bạn đã được ghi nhận.
+            Chúng tôi sẽ giao sản phẩm đến bạn trong thời gian sớm nhất.
+        </p>
+
+        <div class="success-thankyou">
+            <i class="bi bi-heart-fill me-1"></i>
+            Cảm ơn bạn đã tin tưởng và lựa chọn CINEMAX!
+        </div>
+
+    </div>
+</div>

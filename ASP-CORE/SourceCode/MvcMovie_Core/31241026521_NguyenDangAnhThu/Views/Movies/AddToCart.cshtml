@@ -1,0 +1,312 @@
+
+@model _31241026521_NguyenDangAnhThu.Models.HoaDon
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+
+<style>
+    .cart-page {
+        max-width: 1100px;
+        margin: 35px auto 60px;
+        color: #f5f5f5;
+    }
+
+    .cart-heading {
+        margin-bottom: 28px;
+    }
+
+    .cart-heading .eyebrow {
+        color: #d6ad55;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .cart-heading h2 {
+        color:#202b40;
+        font-size: 32px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .cart-heading p {
+        color: #a9a9b2;
+        margin: 0;
+    }
+
+    .cart-card {
+        background: #171923;
+        border: 1px solid #303341;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        color: #e5e5e9;
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+    .cart-table thead th {
+        background: #252a38;
+        color: #d6ad55;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 16px 12px;
+        border-bottom: 1px solid #414655;
+        white-space: nowrap;
+    }
+
+    .cart-table tbody td {
+        background: #171923;
+        color: #e5e5e9;
+        padding: 18px 12px;
+        border-bottom: 1px solid #303341;
+    }
+
+    .cart-table tbody tr:hover td {
+        background: #202431;
+    }
+
+    .cart-product-name {
+        color: #ffffff;
+        font-weight: 700;
+    }
+
+    .cart-price {
+        color: #d6ad55;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .cart-quantity {
+        display: inline-block;
+        min-width: 38px;
+        padding: 6px 10px;
+        text-align: center;
+        background: #252a38;
+        border: 1px solid #414655;
+        border-radius: 6px;
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    .btn-cart-remove {
+        background: rgba(220, 53, 69, 0.12);
+        color: #ff858d;
+        border: 1px solid rgba(220, 53, 69, 0.45);
+        border-radius: 7px;
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .btn-cart-remove:hover {
+        background: #dc3545;
+        color: #ffffff;
+    }
+
+    .cart-table tfoot td {
+        background: #252a38;
+        color: #ffffff;
+        padding: 20px 12px;
+        border-top: 1px solid #414655;
+        font-weight: 700;
+    }
+
+    .cart-total-label {
+        color: #e5e5e9 !important;
+        font-size: 16px;
+    }
+
+    .cart-total-price {
+        color: #e5bd68 !important;
+        font-size: 23px;
+        white-space: nowrap;
+    }
+
+    .cart-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 25px;
+    }
+
+    .btn-continue {
+        background: transparent;
+        color: #e5e5e9;
+        border: 1px solid #555b69;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-weight: 600;
+    }
+
+    .btn-continue:hover {
+        background: #303341;
+        color: #ffffff;
+    }
+
+    .btn-checkout {
+        background: #d6ad55;
+        color: #171923;
+        border: 1px solid #d6ad55;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 700;
+    }
+
+    .btn-checkout:hover {
+        background: #edc875;
+        border-color: #edc875;
+        color: #171923;
+    }
+
+    .cart-note {
+        color: #999eaa;
+        font-size: 13px;
+        margin-top: 18px;
+    }
+
+    @@media (max-width: 767px) {
+        .cart-page {
+            margin-top: 20px;
+        }
+
+        .cart-heading h2 {
+            font-size: 26px;
+        }
+
+        .cart-card {
+            padding: 14px;
+        }
+
+        .cart-table thead th,
+        .cart-table tbody td,
+        .cart-table tfoot td {
+            padding: 12px 9px;
+            font-size: 13px;
+        }
+
+        .cart-total-price {
+            font-size: 18px;
+        }
+
+        .cart-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .cart-actions a {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="cart-page">
+
+    <div class="cart-heading">
+        <div class="eyebrow">CINEMAX · SHOPPING CART</div>
+        <h2><i class="bi bi-cart3 me-2"></i>Giỏ hàng của bạn</h2>
+        <p>Kiểm tra các bộ phim đã chọn trước khi tiến hành thanh toán.</p>
+    </div>
+
+    <div class="cart-card">
+
+        <div class="table-responsive">
+            <table id="cartTable" class="table cart-table">
+
+                <thead>
+                    <tr>
+                        <th class="text-center">Số lượng</th>
+                        <th>Sản phẩm</th>
+                        <th class="text-end">Giá</th>
+                        <th class="text-end">Thành tiền</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <span class="cart-quantity">
+                                    @hoaDonChiTiet.SoLuong
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="cart-product-name">
+                                    @hoaDonChiTiet.MovieObj.Title
+                                </span>
+                            </td>
+
+                            <td class="text-end cart-price">
+                                @hoaDonChiTiet.MovieObj.Price.ToString("N0") đ
+                            </td>
+
+                            <td class="text-end cart-price">
+                                @((hoaDonChiTiet.SoLuong *
+                                    hoaDonChiTiet.MovieObj.Price).ToString("N0")) đ
+                            </td>
+
+                            <td class="text-center">
+                                <a class="btn btn-cart-remove"
+                                   asp-action="RemoveFromCart"
+                                   asp-route-maMovies="@hoaDonChiTiet.MaMovie">
+                                    <i class="bi bi-trash3 me-1"></i>
+                                    Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end cart-total-label">
+                            Tổng thanh toán:
+                        </td>
+
+                        <td class="text-end cart-total-price">
+                            @Model.TongTien.ToString("N0") đ
+                        </td>
+
+                        <td></td>
+                    </tr>
+                </tfoot>
+
+            </table>
+        </div>
+
+        <div class="cart-actions">
+
+            <a class="btn btn-continue" asp-action="Index">
+                <i class="bi bi-arrow-left me-2"></i>
+                Tiếp tục mua phim
+            </a>
+
+            <a class="btn btn-checkout" asp-action="Checkout">
+                Tiến hành thanh toán
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+        <div class="cart-note">
+            <i class="bi bi-shield-check me-1"></i>
+            Vui lòng kiểm tra thông tin đơn hàng trước khi thanh toán.
+        </div>
+
+    </div>
+</div>

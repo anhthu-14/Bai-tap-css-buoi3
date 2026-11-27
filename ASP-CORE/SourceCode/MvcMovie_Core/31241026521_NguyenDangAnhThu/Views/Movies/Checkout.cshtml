@@ -1,0 +1,247 @@
+
+@model _31241026521_NguyenDangAnhThu.Models.ShippingDetail
+
+@{
+    ViewBag.Title = "Checkout";
+}
+
+<style>
+    .checkout-page {
+        max-width: 950px;
+        margin: 35px auto 60px;
+        color: #f5f5f5;
+    }
+
+    .checkout-heading {
+        margin-bottom: 28px;
+    }
+
+    .checkout-heading .eyebrow {
+        color: #d6ad55;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .checkout-heading h2 {
+        color: #202B40;
+        font-size: 32px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .checkout-heading p {
+        color: #a9a9b2;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+    .checkout-card {
+        background: #171923;
+        border: 1px solid #303341;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .checkout-section-title {
+        color: #e4bd68;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .checkout-description {
+        color: #9da2ae;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .checkout-form .form-label {
+        color: #e5e5e9;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .checkout-form .form-control {
+        background: #222633;
+        color: #ffffff;
+        border: 1px solid #414655;
+        border-radius: 8px;
+        padding: 12px 14px;
+    }
+
+    .checkout-form .form-control:focus {
+        background: #222633;
+        color: #ffffff;
+        border-color: #d6ad55;
+        box-shadow: 0 0 0 0.2rem rgba(214, 173, 85, 0.15);
+    }
+
+    .checkout-form .form-control::placeholder {
+        color: #858b98;
+    }
+
+    .checkout-field {
+        margin-bottom: 20px;
+    }
+
+    .checkout-icon {
+        color: #d6ad55;
+        margin-right: 7px;
+    }
+
+    .checkout-submit-area {
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #303341;
+    }
+
+    .btn-checkout-submit {
+        width: 100%;
+        background: #d6ad55;
+        color: #171923;
+        border: 1px solid #d6ad55;
+        border-radius: 8px;
+        padding: 13px 20px;
+        font-size: 16px;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+    .btn-checkout-submit:hover {
+        background: #edc875;
+        border-color: #edc875;
+        color: #171923;
+    }
+
+    .checkout-note {
+        color: #999eaa;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-top: 16px;
+        text-align: center;
+    }
+
+    @@media (max-width: 767px) {
+        .checkout-page {
+            margin-top: 20px;
+        }
+
+        .checkout-heading h2 {
+            font-size: 26px;
+        }
+
+        .checkout-card {
+            padding: 20px 16px;
+        }
+    }
+</style>
+
+<div class="checkout-page">
+
+    <div class="checkout-heading">
+        <div class="eyebrow">CINEMAX · ORDER CHECKOUT</div>
+        <h2>
+            <i class="bi bi-credit-card me-2"></i>
+            Thông tin giao hàng
+        </h2>
+        <p>
+            Vui lòng điền đầy đủ thông tin để hoàn tất đơn hàng.
+            CINEMAX sẽ sử dụng thông tin này để liên hệ và giao hàng cho bạn.
+        </p>
+    </div>
+
+    <div class="checkout-card">
+
+        <div class="checkout-section-title">
+            <i class="bi bi-person-lines-fill me-2"></i>
+            Thông tin người nhận
+        </div>
+
+        <p class="checkout-description">
+            Các thông tin dưới đây được sử dụng để xử lý đơn hàng của bạn.
+        </p>
+
+        <form asp-action="Checkout" method="post" class="checkout-form">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
+
+            <div class="checkout-field">
+                <label asp-for="Name" class="form-label">
+                    <i class="bi bi-person checkout-icon"></i>
+                    Họ và tên người nhận
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Nhập họ và tên..." />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="checkout-field">
+                <label asp-for="Email" class="form-label">
+                    <i class="bi bi-envelope checkout-icon"></i>
+                    Địa chỉ email
+                </label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="example@email.com" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="checkout-field">
+                <label asp-for="Address" class="form-label">
+                    <i class="bi bi-geo-alt checkout-icon"></i>
+                    Địa chỉ nhận hàng
+                </label>
+
+                <input asp-for="Address"
+                       class="form-control"
+                       placeholder="Số nhà, đường, phường/xã, quận/huyện..." />
+
+                <span asp-validation-for="Address"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="checkout-field">
+                <label asp-for="Mobile" class="form-label">
+                    <i class="bi bi-telephone checkout-icon"></i>
+                    Số điện thoại
+                </label>
+
+                <input asp-for="Mobile"
+                       class="form-control"
+                       placeholder="Nhập số điện thoại liên hệ..." />
+
+                <span asp-validation-for="Mobile"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="checkout-submit-area">
+                <button type="submit" class="btn btn-checkout-submit">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Hoàn thành đơn hàng
+                </button>
+
+                <div class="checkout-note">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Vui lòng kiểm tra thông tin trước khi xác nhận đơn hàng.
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

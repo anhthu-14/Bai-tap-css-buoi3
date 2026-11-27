@@ -1,0 +1,15 @@
+# Ignore configuration files containing secrets
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+
+# Ignore build files
+bin/
+obj/
+publish/
+
+# Ignore IDE files
+.vs/
+.vscode/
+*.user
+*.suo

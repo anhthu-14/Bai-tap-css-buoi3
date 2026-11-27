@@ -1,0 +1,345 @@
+
+@model IEnumerable<_31241026521_NguyenDangAnhThu.Models.Genre>
+
+@{
+    ViewData["Title"] = "Quản lý thể loại";
+}
+
+<style>
+    .genre-index-page {
+        min-height: 70vh;
+        padding: 40px 15px;
+        color: #f5f5f5;
+    }
+
+    .genre-index-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .genre-index-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .genre-index-title {
+        color: #d6ad55;
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0 0 7px;
+    }
+
+    .genre-index-subtitle {
+        color: #999;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .genre-index-btn {
+        display: inline-block;
+        padding: 10px 19px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: 0.2s ease;
+        border: 1px solid transparent;
+    }
+
+    .genre-index-btn-add {
+        background: #d6ad55;
+        color: #171717;
+        border-color: #d6ad55;
+    }
+
+    .genre-index-btn-add:hover {
+        background: #edc875;
+        color: #171717;
+    }
+
+    .genre-index-alert {
+        padding: 13px 17px;
+        border-radius: 9px;
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .genre-index-alert-success {
+        background: rgba(40, 167, 69, 0.12);
+        border: 1px solid rgba(40, 167, 69, 0.4);
+        color: #8fe0a3;
+    }
+
+    .genre-index-alert-danger {
+        background: rgba(220, 53, 69, 0.12);
+        border: 1px solid rgba(220, 53, 69, 0.4);
+        color: #ff9999;
+    }
+
+    .genre-index-card {
+        background: #181818;
+        border: 1px solid #343434;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .genre-index-card-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #343434;
+        color: #eee;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .genre-index-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .genre-index-table {
+        width: 100%;
+        min-width: 600px;
+        border-collapse: collapse;
+        margin: 0;
+        color: #ddd;
+    }
+
+    .genre-index-table thead {
+        background: #242424;
+    }
+
+    .genre-index-table th {
+        padding: 16px 18px;
+        color: #d6ad55;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        border-bottom: 1px solid #414141;
+        text-align: left;
+    }
+
+    .genre-index-table td {
+        padding: 16px 18px;
+        border-bottom: 1px solid #303030;
+        font-size: 14px;
+        vertical-align: middle;
+    }
+
+    .genre-index-table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+    .genre-index-table tbody tr:hover {
+        background: #252525;
+    }
+
+    .genre-index-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .genre-index-id {
+        color: #d6ad55;
+        font-weight: 700;
+    }
+
+    .genre-index-name {
+        color: #f5f5f5;
+        font-weight: 600;
+    }
+
+    .genre-index-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .genre-index-action {
+        display: inline-block;
+        padding: 7px 11px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .genre-index-details {
+        background: rgba(13, 202, 240, 0.12);
+        border: 1px solid rgba(13, 202, 240, 0.35);
+        color: #6edcf0;
+    }
+
+    .genre-index-details:hover {
+        background: #0dcaf0;
+        color: #111;
+    }
+
+    .genre-index-edit {
+        background: rgba(214, 173, 85, 0.12);
+        border: 1px solid rgba(214, 173, 85, 0.4);
+        color: #e6c477;
+    }
+
+    .genre-index-edit:hover {
+        background: #d6ad55;
+        color: #171717;
+    }
+
+    .genre-index-delete {
+        background: rgba(220, 53, 69, 0.12);
+        border: 1px solid rgba(220, 53, 69, 0.35);
+        color: #ff8585;
+    }
+
+    .genre-index-delete:hover {
+        background: #dc3545;
+        color: #fff;
+    }
+
+    .genre-index-footer {
+        margin-top: 25px;
+    }
+
+    .genre-index-btn-back {
+        background: transparent;
+        color: #ccc;
+        border-color: #555;
+    }
+
+    .genre-index-btn-back:hover {
+        background: #333;
+        color: #fff;
+        border-color: #777;
+    }
+
+    .genre-index-empty {
+        padding: 30px !important;
+        text-align: center;
+        color: #999;
+    }
+
+    @@media (max-width: 576px) {
+        .genre-index-page {
+            padding: 30px 10px;
+        }
+
+        .genre-index-title {
+            font-size: 25px;
+        }
+
+        .genre-index-header {
+            align-items: flex-start;
+        }
+
+        .genre-index-btn-add {
+            width: 100%;
+        }
+
+        .genre-index-card-header {
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="genre-index-page">
+    <div class="genre-index-container">
+
+        <div class="genre-index-header">
+            <div>
+                <h2 class="genre-index-title">Quản lý thể loại</h2>
+                <p class="genre-index-subtitle">
+                    Quản lý và cập nhật các thể loại phim trên CINEMAX.
+                </p>
+            </div>
+
+            <a asp-action="Create"
+               class="genre-index-btn genre-index-btn-add">
+                + Thêm thể loại
+            </a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="genre-index-alert genre-index-alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="genre-index-alert genre-index-alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <div class="genre-index-card">
+            <div class="genre-index-card-header">
+                Danh sách thể loại phim
+            </div>
+
+            <div class="genre-index-table-wrapper">
+                <table class="genre-index-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Mã</th>
+                            <th>Tên thể loại</th>
+                            <th style="width: 250px;">Chức năng</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="genre-index-id">
+                                    @item.ID
+                                </td>
+
+                                <td class="genre-index-name">
+                                    @item.Name
+                                </td>
+
+                                <td>
+                                    <div class="genre-index-actions">
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.ID"
+                                           class="genre-index-action genre-index-details">
+                                            Chi tiết
+                                        </a>
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.ID"
+                                           class="genre-index-action genre-index-edit">
+                                            Sửa
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.ID"
+                                           class="genre-index-action genre-index-delete">
+                                            Xóa
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="genre-index-footer">
+            <a asp-controller="Movies"
+               asp-action="Index"
+               class="genre-index-btn genre-index-btn-back">
+                ← Quay lại danh sách phim
+            </a>
+        </div>
+
+    </div>
+</div>

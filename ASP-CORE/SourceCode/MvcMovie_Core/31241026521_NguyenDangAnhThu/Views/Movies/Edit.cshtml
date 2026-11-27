@@ -1,0 +1,377 @@
+
+@model _31241026521_NguyenDangAnhThu.Models.Movie
+
+@{
+    ViewData["Title"] = "Sửa phim";
+
+    var imagePath = string.IsNullOrWhiteSpace(Model.PicturePath)
+        ? "/images/no-image.jpg"
+        : Model.PicturePath;
+}
+
+<style>
+    .edit-page {
+        max-width: 1100px;
+        margin: 30px auto 60px;
+        color: #f5f5f5;
+    }
+
+    .edit-heading {
+        margin-bottom: 25px;
+    }
+
+    .edit-heading .eyebrow {
+        color: #d6ad55;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .edit-heading h2 {
+        color: #202B40;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .edit-heading p {
+        color: #a9a9b2;
+        margin: 0;
+    }
+
+    .edit-card {
+        background: #171923;
+        border: 1px solid #303341;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .edit-section-title {
+        color: #e4bd68;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #303341;
+    }
+
+    .edit-form .form-label {
+        color: #e5e5e9;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .edit-form .form-control,
+    .edit-form .form-select {
+        background-color: #222633;
+        color: #ffffff;
+        border: 1px solid #414655;
+        border-radius: 8px;
+        padding: 11px 13px;
+    }
+
+    .edit-form .form-control:focus,
+    .edit-form .form-select:focus {
+        background-color: #222633;
+        color: #ffffff;
+        border-color: #d6ad55;
+        box-shadow: 0 0 0 0.2rem rgba(214, 173, 85, 0.15);
+    }
+
+    .edit-form .form-control::placeholder {
+        color: #8d929e;
+    }
+
+    .edit-form textarea {
+        resize: vertical;
+    }
+
+    .edit-form .form-select option {
+        background: #222633;
+        color: #ffffff;
+    }
+
+    .current-poster {
+        width: 100%;
+        max-width: 230px;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid #414655;
+        display: block;
+        margin: 0 auto 18px;
+        background: #222633;
+    }
+
+    .poster-preview-label {
+        color: #d6ad55;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 12px;
+    }
+
+    .upload-note {
+        color: #9da2ae;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-top: 10px;
+    }
+
+    .edit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #303341;
+    }
+
+    .btn-save {
+        background: #d6ad55;
+        color: #171923;
+        border: 1px solid #d6ad55;
+        border-radius: 8px;
+        padding: 11px 25px;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+    .btn-save:hover {
+        background: #edc875;
+        border-color: #edc875;
+        color: #171923;
+    }
+
+    .btn-back {
+        background: transparent;
+        color: #e5e5e9;
+        border: 1px solid #555b69;
+        border-radius: 8px;
+        padding: 11px 25px;
+        font-weight: 600;
+    }
+
+    .btn-back:hover {
+        background: #303341;
+        color: #ffffff;
+    }
+
+    @@media (max-width: 767px) {
+        .edit-page {
+            margin-top: 20px;
+        }
+
+        .edit-card {
+            padding: 20px 16px;
+        }
+
+        .edit-heading h2 {
+            font-size: 25px;
+        }
+
+        .current-poster {
+            max-width: 190px;
+        }
+    }
+</style>
+
+<div class="edit-page">
+
+    <div class="edit-heading">
+        <div class="eyebrow">CINEMAX · QUẢN LÝ PHIM</div>
+        <h2>Chỉnh sửa thông tin phim</h2>
+        <p>Cập nhật thông tin và hình ảnh cho bộ phim của bạn.</p>
+    </div>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.ID"
+          method="post"
+          enctype="multipart/form-data"
+          class="edit-form">
+
+        <div class="edit-card">
+
+            <input type="hidden" asp-for="ID" />
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-4"></div>
+
+            <div class="row g-4">
+
+                <!-- CỘT THÔNG TIN PHIM -->
+                <div class="col-lg-7">
+
+                    <h5 class="edit-section-title">
+                        <i class="bi bi-film me-2"></i>
+                        Thông tin phim
+                    </h5>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control"
+                               placeholder="Nhập tên phim..." />
+                        <span asp-validation-for="Title"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Summary" class="form-label"></label>
+                        <textarea asp-for="Summary"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Nhập nội dung giới thiệu phim..."></textarea>
+                        <span asp-validation-for="Summary"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ReleaseDate" class="form-label"></label>
+                            <input asp-for="ReleaseDate"
+                                   type="date"
+                                   class="form-control" />
+                            <span asp-validation-for="ReleaseDate"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="GenreID" class="form-label"></label>
+                            <select asp-for="GenreID"
+                                    asp-items="ViewBag.GenreID"
+                                    class="form-select">
+                                <option value="">-- Chọn thể loại --</option>
+                            </select>
+                            <span asp-validation-for="GenreID"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Price" class="form-label"></label>
+                            <input asp-for="Price"
+                                   type="number"
+                                   min="5000"
+                                   step="1000"
+                                   class="form-control" />
+                            <span asp-validation-for="Price"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Rated" class="form-label"></label>
+                            <input asp-for="Rated"
+                                   type="number"
+                                   min="1"
+                                   max="5"
+                                   step="0.1"
+                                   class="form-control" />
+                            <span asp-validation-for="Rated"
+                                  class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CỘT HÌNH ẢNH -->
+                <div class="col-lg-5">
+
+                    <h5 class="edit-section-title">
+                        <i class="bi bi-image me-2"></i>
+                        Hình ảnh phim
+                    </h5>
+
+                    <div class="poster-preview-label">
+                        Ảnh xem trước
+                    </div>
+
+                    <img id="posterPreview"
+                         src="@Url.Content(imagePath)"
+                         alt="@Model.Title"
+                         class="current-poster"
+                         onerror="this.onerror=null; this.src='/images/no-image.jpg';" />
+
+                    <div class="mb-3">
+                        <label asp-for="PictureUpload"
+                               class="form-label">
+                            Chọn ảnh mới (không bắt buộc)
+                        </label>
+
+                        <input asp-for="PictureUpload"
+                               id="PictureUpload"
+                               type="file"
+                               accept=".jpg,.jpeg,.png,.gif,.webp"
+                               class="form-control" />
+
+                        <span asp-validation-for="PictureUpload"
+                              class="text-danger"></span>
+
+                        <div class="upload-note">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Nếu không chọn ảnh mới, hệ thống sẽ sử dụng ảnh hiện tại của phim.
+                            Hỗ trợ JPG, JPEG, PNG, GIF và WEBP.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="edit-actions">
+                <button type="submit" class="btn btn-save">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Lưu thay đổi
+                </button>
+
+                <a asp-action="Index" class="btn btn-back">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Quay lại
+                </a>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.getElementById("PictureUpload");
+            const preview = document.getElementById("posterPreview");
+
+            if (input && preview) {
+                input.addEventListener("change", function () {
+                    const file = this.files[0];
+
+                    if (file) {
+                        const allowedTypes = [
+                            "image/jpeg",
+                            "image/png",
+                            "image/gif",
+                            "image/webp"
+                        ];
+
+                        if (!allowedTypes.includes(file.type)) {
+                            alert("Vui lòng chọn ảnh có định dạng JPG, PNG, GIF hoặc WEBP.");
+                            this.value = "";
+                            return;
+                        }
+
+                        const reader = new FileReader();
+
+                        reader.onload = function (event) {
+                            preview.src = event.target.result;
+                        };
+
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        });
+    </script>
+}

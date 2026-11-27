@@ -1,0 +1,187 @@
+
+@model _31241026521_NguyenDangAnhThu.Models.Genre
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<style>
+    .genre-page {
+        max-width: 750px;
+        margin: 40px auto 60px;
+        color: #f5f5f5;
+    }
+
+    .genre-heading {
+        margin-bottom: 25px;
+    }
+
+    .genre-heading .eyebrow {
+        color: #d6ad55;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .genre-heading h1 {
+        color: #202b40;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .genre-heading p {
+        color: #a9a9b2;
+        margin: 0;
+    }
+
+    .genre-card {
+        background: #171923;
+        border: 1px solid #303341;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .genre-section-title {
+        color: #e4bd68;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 22px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #303341;
+    }
+
+    .genre-form label {
+        color: #e5e5e9;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .genre-form .form-control {
+        background: #222633;
+        color: #ffffff;
+        border: 1px solid #414655;
+        border-radius: 8px;
+        padding: 12px 14px;
+    }
+
+    .genre-form .form-control:focus {
+        background: #222633;
+        color: #ffffff;
+        border-color: #d6ad55;
+        box-shadow: 0 0 0 0.2rem rgba(214, 173, 85, 0.15);
+    }
+
+    .genre-form .form-control::placeholder {
+        color: #858b98;
+    }
+
+    .genre-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 27px;
+        padding-top: 22px;
+        border-top: 1px solid #303341;
+    }
+
+    .btn-genre-save {
+        background: #d6ad55;
+        color: #171923;
+        border: 1px solid #d6ad55;
+        border-radius: 8px;
+        padding: 11px 24px;
+        font-weight: 700;
+    }
+
+    .btn-genre-save:hover {
+        background: #edc875;
+        border-color: #edc875;
+        color: #171923;
+    }
+
+    .btn-genre-back {
+        background: transparent;
+        color: #e5e5e9;
+        border: 1px solid #555b69;
+        border-radius: 8px;
+        padding: 11px 24px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-genre-back:hover {
+        background: #303341;
+        color: #ffffff;
+    }
+
+    @@media (max-width: 576px) {
+        .genre-page {
+            margin-top: 20px;
+        }
+
+        .genre-card {
+            padding: 20px 16px;
+        }
+
+        .genre-heading h1 {
+            font-size: 26px;
+        }
+    }
+</style>
+
+<div class="genre-page">
+
+    <div class="genre-heading">
+        <div class="eyebrow">CINEMAX · QUẢN LÝ THỂ LOẠI</div>
+        <h1>Thêm thể loại phim</h1>
+        <p>Tạo thể loại mới để phân loại và quản lý các bộ phim trong cửa hàng.</p>
+    </div>
+
+    <div class="genre-card">
+
+        <h4 class="genre-section-title">
+            <i class="bi bi-tags me-2"></i>
+            Thông tin thể loại
+        </h4>
+
+        <form asp-action="Create" class="genre-form">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Ví dụ: Hành động, Tình cảm, Viễn tưởng..." />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="genre-actions">
+
+                <button type="submit" class="btn btn-genre-save">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Tạo thể loại
+                </button>
+
+                <a asp-action="Index" class="btn-genre-back">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Quay lại danh sách
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

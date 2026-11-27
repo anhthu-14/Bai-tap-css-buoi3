@@ -1,0 +1,282 @@
+
+@model _31241026521_NguyenDangAnhThu.Models.Movie
+
+@{
+    ViewData["Title"] = "Xóa phim";
+
+    var imagePath = string.IsNullOrWhiteSpace(Model.PicturePath)
+        ? "/images/no-image.jpg"
+        : Model.PicturePath;
+}
+
+<style>
+    .delete-page {
+        max-width: 950px;
+        margin: 35px auto 60px;
+        color: #f5f5f5;
+    }
+
+    .delete-heading {
+        margin-bottom: 25px;
+    }
+
+    .delete-heading .eyebrow {
+        color: #d6ad55;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .delete-heading h2 {
+        color: #202b40;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .delete-heading p {
+        color: #a9a9b2;
+        margin: 0;
+    }
+
+    .delete-card {
+        background: #171923;
+        border: 1px solid #383341;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .delete-warning {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: rgba(220, 53, 69, 0.12);
+        border: 1px solid rgba(220, 53, 69, 0.4);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 28px;
+    }
+
+    .delete-warning-icon {
+        color: #ff777f;
+        font-size: 25px;
+        flex-shrink: 0;
+    }
+
+    .delete-warning strong {
+        color: #ff8b91;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .delete-warning p {
+        color: #e0c5c7;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .movie-info {
+        display: flex;
+        gap: 28px;
+        align-items: flex-start;
+    }
+
+    .movie-poster {
+        width: 210px;
+        max-width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid #414655;
+        background: #222633;
+        flex-shrink: 0;
+    }
+
+    .movie-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .movie-details h3 {
+        color: #ffffff;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 5px 0 20px;
+    }
+
+    .movie-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .meta-item {
+        background: #252a38;
+        color: #e5e5e9;
+        border: 1px solid #3b4150;
+        border-radius: 7px;
+        padding: 7px 12px;
+        font-size: 13px;
+    }
+
+    .meta-item strong {
+        color: #d6ad55;
+    }
+
+    .movie-price {
+        color: #e5bd68;
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .movie-summary {
+        color: #b9bbc5;
+        line-height: 1.8;
+        white-space: pre-line;
+    }
+
+    .delete-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #303341;
+    }
+
+    .btn-delete-confirm {
+        background: #dc3545;
+        color: #ffffff;
+        border: 1px solid #dc3545;
+        border-radius: 8px;
+        padding: 11px 24px;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+    .btn-delete-confirm:hover {
+        background: #bb2d3b;
+        border-color: #bb2d3b;
+        color: #ffffff;
+    }
+
+    .btn-delete-cancel {
+        background: transparent;
+        color: #e5e5e9;
+        border: 1px solid #555b69;
+        border-radius: 8px;
+        padding: 11px 24px;
+        font-weight: 600;
+    }
+
+    .btn-delete-cancel:hover {
+        background: #303341;
+        color: #ffffff;
+    }
+
+    @@media (max-width: 600px) {
+        .delete-page {
+            margin-top: 20px;
+        }
+
+        .delete-card {
+            padding: 18px;
+        }
+
+        .delete-heading h2 {
+            font-size: 25px;
+        }
+
+        .movie-info {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .movie-poster {
+            width: 190px;
+        }
+
+        .movie-details {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="delete-page">
+
+    <div class="delete-heading">
+        <div class="eyebrow">CINEMAX · QUẢN LÝ PHIM</div>
+        <h2>Xác nhận xóa phim</h2>
+        <p>Kiểm tra thông tin trước khi thực hiện thao tác xóa.</p>
+    </div>
+
+    <div class="delete-card">
+
+        <div class="delete-warning">
+            <i class="bi bi-exclamation-triangle-fill delete-warning-icon"></i>
+
+            <div>
+                <strong>Bạn có chắc chắn muốn xóa phim này không?</strong>
+                <p>
+                    Phim đã được sử dụng trong hóa đơn sẽ không thể xóa.
+                    Hãy kiểm tra kỹ thông tin trước khi xác nhận.
+                </p>
+            </div>
+        </div>
+
+        <div class="movie-info">
+
+            <img src="@Url.Content(imagePath)"
+                 alt="@Model.Title"
+                 class="movie-poster"
+                 onerror="this.onerror=null; this.src='/images/no-image.jpg';" />
+
+            <div class="movie-details">
+
+                <h3>@Model.Title</h3>
+
+                <div class="movie-meta">
+                    <div class="meta-item">
+                        <strong>Đánh giá:</strong> @Model.Rated / 5
+                    </div>
+
+                    <div class="meta-item">
+                        <strong>Thể loại:</strong>
+                        @(Model.GenreObj?.Name ?? "Chưa phân loại")
+                    </div>
+                </div>
+
+                <div class="movie-price">
+                    @Model.Price.ToString("N0") đ
+                </div>
+
+                <div class="movie-summary">
+                    @Model.Summary
+                </div>
+
+            </div>
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="ID" />
+
+            <div class="delete-actions">
+
+                <button type="submit" class="btn btn-delete-confirm">
+                    <i class="bi bi-trash3 me-2"></i>
+                    Xác nhận xóa
+                </button>
+
+                <a asp-action="Index" class="btn btn-delete-cancel">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Hủy
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+</div>

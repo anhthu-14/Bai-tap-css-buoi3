@@ -1,0 +1,616 @@
+
+@model IEnumerable<_31241026521_NguyenDangAnhThu.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh sách phim";
+}
+
+<!-- 1. BANNER TRANG CHỦ -->
+
+<div class="cinema-hero mb-4">
+
+    <img src="@Url.Content("~/images/cinemax-banner.png")"
+         class="cinema-hero-image"
+         alt="CINEMAX Cinema Banner" />
+
+    <div class="cinema-hero-overlay"></div>
+
+    <div class="cinema-hero-content">
+        <span class="cinema-hero-label">WELCOME TO CINEMAX</span>
+
+        <h1>
+            Thế giới điện ảnh<br />
+            <span>trong tầm tay bạn</span>
+        </h1>
+
+        <p>
+            Khám phá những bộ phim hấp dẫn, cập nhật danh sách phim
+            và lựa chọn tác phẩm yêu thích của bạn.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a href="#movie-list" class="btn btn-warning">
+                Khám phá phim
+            </a>
+
+            <a asp-controller="Genres"
+               asp-action="Index"
+               class="btn btn-outline-light">
+                Khám phá thể loại
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 2. THÔNG TIN QUẢN LÝ -->
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <div class="cinema-section-label">CINEMAX COLLECTION</div>
+        <h2 class="mb-1">Khám phá kho phim</h2>
+        <p class="mb-0">Những bộ phim dành cho trải nghiệm giải trí của bạn.</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="Create" class="btn btn-primary">
+            + Thêm phim
+        </a>
+
+        <a asp-controller="Genres"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            Quản lý thể loại
+        </a>
+    </div>
+</div>
+
+<!-- 3. THÔNG BÁO -->
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<!-- 4. DANH SÁCH PHIM -->
+
+<div id="movie-list" class="row g-4">
+
+    @foreach (var item in Model)
+    {
+        var imagePath = string.IsNullOrWhiteSpace(item.PicturePath)
+            ? "/images/no-image.jpg"
+            : item.PicturePath.StartsWith("/")
+                ? item.PicturePath
+                : "/" + item.PicturePath.TrimStart('/');
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            <div class="cinema-movie-card h-100">
+
+                <!-- POSTER PHIM -->
+                <div class="cinema-poster-wrapper">
+
+                    <img src="@Url.Content(imagePath)"
+                         class="cinema-poster-bg"
+                         alt=""
+                         aria-hidden="true"
+                         onerror="this.onerror=null; this.src='/images/no-image.jpg';" />
+
+                    <img src="@Url.Content(imagePath)"
+                         class="cinema-poster"
+                         alt="@item.Title"
+                         onerror="this.onerror=null; this.src='/images/no-image.jpg';" />
+
+                    <!-- Lớp phủ khi rê chuột -->
+                    <div class="cinema-poster-overlay">
+                        <a asp-action="Details"
+                           asp-route-id="@item.ID"
+                           class="btn btn-warning btn-sm">
+                            Xem chi tiết
+                        </a>
+                    </div>
+
+                    <!-- Điểm đánh giá -->
+                    <span class="cinema-rated">
+                        @item.Rated.ToString("0.0")
+                    </span>
+
+                </div>
+
+                <!-- THÔNG TIN PHIM -->
+                <div class="cinema-movie-info">
+
+                    <h5 class="cinema-movie-title" title="@item.Title">
+                        @item.Title
+                    </h5>
+
+                    <div class="cinema-movie-genre">
+                        @(item.GenreObj?.Name ?? "Chưa phân loại")
+                    </div>
+
+                    <div class="cinema-movie-meta">
+                        <span>
+                            <span class="cinema-meta-icon">▣</span>
+                            @item.ReleaseDate.ToString("dd/MM/yyyy")
+                        </span>
+                    </div>
+
+                    <div class="cinema-movie-summary">
+                        @item.Summary
+                    </div>
+
+                    <!-- GIÁ BÁN VÀ NÚT MUA -->
+                    <div class="cinema-movie-bottom">
+                        <div>
+                            <div class="cinema-price-label">GIÁ BÁN</div>
+                            <div class="cinema-price">
+                                @item.Price.ToString("N0") đ
+                            </div>
+                        </div>
+
+                        <a asp-action="AddToCart"
+                           asp-route-id="@item.ID"
+                           class="cinema-buy-btn"
+                           title="Mua phim">
+                            Mua ngay
+                        </a>
+                    </div>
+
+                    <!-- CHỨC NĂNG QUẢN LÝ -->
+                    <div class="cinema-admin-actions">
+                        <a asp-action="Details"
+                           asp-route-id="@item.ID"
+                           class="btn btn-sm btn-outline-info">
+                            Chi tiết
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.ID"
+                           class="btn btn-sm btn-outline-warning">
+                            Sửa
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.ID"
+                           class="btn btn-sm btn-outline-danger">
+                            Xóa
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+<style>
+
+/* 1. BANNER TRANG CHỦ */
+
+.cinema-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #101522;
+    box-shadow: 0 10px 30px rgba(16, 21, 34, 0.12);
+    isolation: isolate;
+}
+
+.cinema-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    position: relative;
+    z-index: 0;
+}
+
+.cinema-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 14, 24, 0.35) 0%,
+        rgba(10, 14, 24, 0.20) 35%,
+        rgba(10, 14, 24, 0.04) 70%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+.cinema-hero-content {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 4.2%;
+    transform: translateY(-50%);
+    width: 48%;
+    max-width: 620px;
+    color: #ffffff;
+}
+
+.cinema-hero-label {
+    display: inline-block;
+    color: #f2bd4b;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.cinema-hero h1 {
+    color: #ffffff;
+    font-size: clamp(27px, 3.2vw, 43px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.cinema-hero h1 span {
+    color: #f2bd4b;
+}
+
+.cinema-hero p {
+    color: #ffffff;
+    max-width: 490px;
+    margin-bottom: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.cinema-hero .btn {
+    padding: 11px 19px;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+/* 2. TIÊU ĐỀ KHU VỰC */
+
+.cinema-section-label {
+    color: #b98723;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+/* 3. THẺ PHIM */
+
+.cinema-movie-card {
+    background: #ffffff;
+    border: 1px solid #e7e9ee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(16, 21, 34, 0.05);
+    transition: all 0.25s ease;
+}
+
+.cinema-movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(16, 21, 34, 0.12);
+}
+
+/* 4. POSTER PHIM */
+
+.cinema-poster-wrapper {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    background: #101522;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cinema-poster-bg {
+    position: absolute;
+    inset: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    object-fit: cover;
+    object-position: center;
+    filter: blur(9px) brightness(0.65);
+    transform: scale(1.05);
+    z-index: 0;
+}
+
+.cinema-poster {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+.cinema-movie-card:hover .cinema-poster {
+    transform: none;
+}
+
+/* Lớp phủ khi rê chuột */
+.cinema-poster-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: rgba(10, 14, 24, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.cinema-movie-card:hover .cinema-poster-overlay {
+    opacity: 1;
+}
+
+/* Nhãn đánh giá */
+.cinema-rated {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    left: 10px;
+    padding: 5px 10px;
+    background: #e8b84b;
+    color: #101522;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 5px;
+}
+
+/* 5. THÔNG TIN PHIM */
+
+.cinema-movie-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 290px);
+}
+
+.cinema-movie-title {
+    color: #101522;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    min-height: 42px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cinema-movie-genre {
+    color: #b98723;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.cinema-movie-meta {
+    font-size: 12px;
+    color: #737b89;
+    margin-bottom: 9px;
+}
+
+.cinema-meta-icon {
+    color: #b98723;
+    margin-right: 4px;
+}
+
+.cinema-movie-summary {
+    color: #737b89;
+    font-size: 12px;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+/* 6. GIÁ BÁN VÀ NÚT MUA */
+
+.cinema-movie-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid #eceef2;
+    padding-top: 12px;
+    margin-top: auto;
+}
+
+.cinema-price-label {
+    font-size: 10px;
+    color: #8a909b;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cinema-price {
+    color: #b98723;
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.cinema-buy-btn {
+    display: inline-block;
+    background: #101522;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.cinema-buy-btn:hover {
+    background: #e8b84b;
+    color: #101522;
+}
+
+/* 7. CHỨC NĂNG QUẢN LÝ */
+
+.cinema-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #e5e7eb;
+}
+
+.cinema-admin-actions .btn {
+    flex: 1;
+    padding: 5px 7px;
+    font-size: 11px;
+}
+
+/* 8. RESPONSIVE - TABLET */
+
+@@media (max-width: 991.98px) {
+
+    .cinema-hero-content {
+        width: 55%;
+    }
+
+    .cinema-hero h1 {
+        font-size: 30px;
+    }
+
+    .cinema-hero p {
+        font-size: 14px;
+    }
+
+    .cinema-hero-label {
+        margin-bottom: 8px;
+    }
+
+    .cinema-hero .btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* 9. RESPONSIVE - ĐIỆN THOẠI */
+
+@@media (max-width: 767.98px) {
+
+    .cinema-hero {
+        border-radius: 12px;
+    }
+
+    .cinema-hero-content {
+        left: 5%;
+        width: 65%;
+    }
+
+    .cinema-hero h1 {
+        font-size: clamp(19px, 4vw, 27px);
+        margin-bottom: 8px;
+    }
+
+    .cinema-hero-label {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        margin-bottom: 6px;
+    }
+
+    .cinema-hero p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .cinema-hero .btn {
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+
+    .cinema-hero-content .mt-4 {
+        margin-top: 10px !important;
+    }
+
+    .cinema-poster-wrapper {
+        height: 230px;
+    }
+
+    .cinema-movie-info {
+        height: calc(100% - 230px);
+        padding: 11px;
+    }
+
+    .cinema-movie-title {
+        font-size: 14px;
+    }
+
+    .cinema-price {
+        font-size: 14px;
+    }
+
+    .cinema-buy-btn {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+}
+
+/* 10. ĐIỆN THOẠI NHỎ */
+
+@@media (max-width: 420px) {
+
+    .cinema-hero-content {
+        width: 72%;
+    }
+
+    .cinema-hero h1 {
+        font-size: 19px;
+    }
+
+    .cinema-hero p {
+        font-size: 10px;
+    }
+
+    .cinema-hero .btn {
+        padding: 5px 7px;
+        font-size: 10px;
+    }
+
+    .cinema-poster-wrapper {
+        height: 190px;
+    }
+
+    .cinema-movie-info {
+        height: calc(100% - 190px);
+    }
+
+    .cinema-movie-title {
+        font-size: 13px;
+    }
+
+    .cinema-admin-actions .btn {
+        font-size: 10px;
+        padding: 5px;
+    }
+}
+</style>

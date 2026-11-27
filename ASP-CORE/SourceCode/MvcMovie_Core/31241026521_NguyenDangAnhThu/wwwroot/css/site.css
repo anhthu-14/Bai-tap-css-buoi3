@@ -1,0 +1,342 @@
+
+/* 1. THIET LAP CHUNG */
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+:root {
+    --cinema-dark: #101522;
+    --cinema-darker: #0a0e18;
+    --cinema-gold: #e8b84b;
+    --cinema-gold-hover: #d6a333;
+    --cinema-bg: #f5f6f9;
+    --cinema-text: #222b3a;
+    --cinema-muted: #6b7280;
+    --cinema-border: #e5e7eb;
+}
+
+body {
+    margin: 0;
+    margin-bottom: 0;
+    background-color: var(--cinema-bg);
+    color: var(--cinema-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* 2. TIEU DE */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--cinema-dark);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+h3 {
+    font-size: 19px;
+}
+
+p {
+    color: var(--cinema-muted);
+}
+
+/* 3. LIEN KET */
+
+a {
+    color: #b98723;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--cinema-dark);
+}
+
+/* 4. BUTTON */
+
+.btn {
+    border-radius: 7px;
+    font-weight: 600;
+    padding: 9px 17px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--cinema-dark);
+    border-color: var(--cinema-dark);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #222d43;
+    border-color: #222d43;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.btn-warning {
+    background-color: var(--cinema-gold);
+    border-color: var(--cinema-gold);
+    color: var(--cinema-dark);
+}
+
+.btn-warning:hover {
+    background-color: var(--cinema-gold-hover);
+    border-color: var(--cinema-gold-hover);
+    color: var(--cinema-dark);
+}
+
+.btn-danger {
+    border-radius: 7px;
+}
+
+.btn-secondary {
+    background-color: #6b7280;
+    border-color: #6b7280;
+}
+
+/* Hieu ung focus */
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.1rem #ffffff,
+                0 0 0 0.25rem rgba(232, 184, 75, 0.55);
+    border-color: var(--cinema-gold);
+}
+
+/* 5. FORM NHAP LIEU */
+
+.form-control,
+.form-select {
+    border: 1px solid #dfe3e9;
+    border-radius: 7px;
+    padding: 10px 12px;
+    color: var(--cinema-text);
+    background-color: #ffffff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cinema-gold);
+}
+
+.form-label,
+.control-label {
+    color: var(--cinema-dark);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-check-input:checked {
+    background-color: var(--cinema-dark);
+    border-color: var(--cinema-dark);
+}
+
+.text-danger {
+    font-size: 13px;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* 6. BANG DU LIEU */
+
+.table {
+    background-color: #ffffff;
+    vertical-align: middle;
+    border-color: var(--cinema-border);
+}
+
+.table thead th {
+    background-color: var(--cinema-dark);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 14px 12px;
+    white-space: nowrap;
+    border-color: #30394b;
+}
+
+.table tbody td {
+    padding: 13px 12px;
+    color: var(--cinema-text);
+}
+
+.table tbody tr:hover {
+    background-color: #fffaf0;
+}
+
+.table img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* 7. CARD */
+
+.card {
+    border: 1px solid var(--cinema-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 3px 12px rgba(16, 21, 34, 0.05);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(16, 21, 34, 0.10);
+}
+
+.card-header {
+    background-color: var(--cinema-dark);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 18px;
+    border-bottom: none;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    color: var(--cinema-dark);
+    font-weight: 700;
+}
+
+/* 8. ANH PHIM */
+
+.movie-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #e5e7eb;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 9. THONG BAO */
+
+.alert {
+    border-radius: 8px;
+    border: none;
+    padding: 13px 16px;
+}
+
+.alert-success {
+    background-color: #e8f7ee;
+    color: #176b3a;
+}
+
+.alert-danger {
+    background-color: #fdecec;
+    color: #a52834;
+}
+
+.alert-warning {
+    background-color: #fff5dc;
+    color: #805d13;
+}
+
+/* 10. PHAN NOI DUNG CRUD */
+
+dl.row {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--cinema-border);
+}
+
+dt {
+    color: var(--cinema-dark);
+    font-weight: 700;
+}
+
+dd {
+    color: var(--cinema-muted);
+    margin-bottom: 15px;
+}
+
+/* 11. RESPONSIVE*/
+
+@media (max-width: 767.98px) {
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .btn {
+        padding: 8px 13px;
+        font-size: 14px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 10px 8px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .movie-image {
+        height: 240px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    h1 {
+        font-size: 21px;
+    }
+
+    .movie-image {
+        height: 210px;
+    }
+}

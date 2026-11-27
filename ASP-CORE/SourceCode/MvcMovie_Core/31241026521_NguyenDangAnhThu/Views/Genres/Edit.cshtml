@@ -1,0 +1,203 @@
+
+@model _31241026521_NguyenDangAnhThu.Models.Genre
+
+@{
+    ViewData["Title"] = "Chỉnh sửa thể loại";
+}
+
+<style>
+    .genre-edit-page {
+        min-height: 70vh;
+        padding: 55px 15px;
+        color: #f5f5f5;
+    }
+
+    .genre-edit-container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .genre-edit-card {
+        background: #181818;
+        border: 1px solid #343434;
+        border-radius: 18px;
+        padding: 35px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .genre-edit-heading {
+        color: #d6ad55;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .genre-edit-subtitle {
+        color: #999;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .genre-edit-divider {
+        border-color: #383838;
+        margin: 22px 0;
+    }
+
+    .genre-edit-label {
+        display: block;
+        color: #ddd;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .genre-edit-input {
+        width: 100%;
+        padding: 13px 15px;
+        background: #222;
+        border: 1px solid #444;
+        border-radius: 9px;
+        color: #fff;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .genre-edit-input:focus {
+        background: #252525;
+        border-color: #d6ad55;
+        box-shadow: 0 0 0 3px rgba(214, 173, 85, 0.12);
+        color: #fff;
+    }
+
+    .genre-edit-input::placeholder {
+        color: #777;
+    }
+
+    .genre-edit-validation {
+        display: block;
+        margin-top: 7px;
+        font-size: 13px;
+        color: #ff7777;
+    }
+
+    .genre-edit-summary {
+        color: #ff7777;
+        margin-bottom: 15px;
+    }
+
+    .genre-edit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .genre-edit-btn {
+        display: inline-block;
+        padding: 11px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .genre-edit-btn-save {
+        background: #d6ad55;
+        border: 1px solid #d6ad55;
+        color: #171717;
+    }
+
+    .genre-edit-btn-save:hover {
+        background: #edc875;
+        border-color: #edc875;
+        color: #171717;
+    }
+
+    .genre-edit-btn-back {
+        background: transparent;
+        border: 1px solid #555;
+        color: #ccc;
+    }
+
+    .genre-edit-btn-back:hover {
+        background: #333;
+        border-color: #777;
+        color: #fff;
+    }
+
+    @@media (max-width: 576px) {
+        .genre-edit-page {
+            padding: 30px 10px;
+        }
+
+        .genre-edit-card {
+            padding: 25px 20px;
+        }
+
+        .genre-edit-heading {
+            font-size: 24px;
+        }
+
+        .genre-edit-actions {
+            flex-direction: column;
+        }
+
+        .genre-edit-btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="genre-edit-page">
+    <div class="genre-edit-container">
+        <div class="genre-edit-card">
+
+            <h1 class="genre-edit-heading">Chỉnh sửa thể loại</h1>
+            <p class="genre-edit-subtitle">
+                Cập nhật thông tin thể loại phim trong hệ thống CINEMAX.
+            </p>
+
+            <hr class="genre-edit-divider" />
+
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly"
+                     class="genre-edit-summary"></div>
+
+                <input type="hidden" asp-for="ID" />
+
+                <div class="form-group">
+                    <label asp-for="Name" class="genre-edit-label">
+                    </label>
+
+                    <input asp-for="Name"
+                           class="genre-edit-input"
+                           placeholder="Nhập tên thể loại phim..." />
+
+                    <span asp-validation-for="Name"
+                          class="genre-edit-validation"></span>
+                </div>
+
+                <div class="genre-edit-actions">
+                    <button type="submit" class="genre-edit-btn genre-edit-btn-save">
+                        Lưu thay đổi
+                    </button>
+
+                    <a asp-action="Index"
+                       class="genre-edit-btn genre-edit-btn-back">
+                        Quay lại danh sách
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

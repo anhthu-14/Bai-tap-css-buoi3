@@ -1,0 +1,602 @@
+
+@model _31241026521_NguyenDangAnhThu.Models.Movie
+
+@{
+    ViewData["Title"] = "Thêm phim";
+}
+
+<div class="movie-create-page">
+
+    <!-- TIEU DE -->
+    <div class="movie-create-heading">
+        <div>
+            <div class="movie-create-label">CINEMAX MANAGEMENT</div>
+            <h1>Thêm phim mới</h1>
+            <p>Điền thông tin và tải poster để thêm phim vào cửa hàng.</p>
+        </div>
+
+        <a asp-action="Index" class="movie-back-link">
+            ← Danh sách phim
+        </a>
+    </div>
+
+    <!-- FORM -->
+    <div class="movie-create-card">
+
+        <div class="movie-create-card-header">
+            <div class="movie-create-icon">＋</div>
+            <div>
+                <h5>Thông tin phim</h5>
+                <span>Vui lòng nhập đầy đủ thông tin bên dưới</span>
+            </div>
+        </div>
+
+        <div class="movie-create-card-body">
+
+            <form asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-4">
+
+                    <!-- COT THONG TIN -->
+                    <div class="col-lg-7">
+
+                        <div class="movie-form-section-title">
+                            <span>01</span>
+                            Thông tin cơ bản
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title"
+                                   class="form-control"
+                                   placeholder="Nhập tên phim..." />
+                            <span asp-validation-for="Title"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Summary" class="form-label"></label>
+                            <textarea asp-for="Summary"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Nhập nội dung tóm tắt phim..."></textarea>
+                            <span asp-validation-for="Summary"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ReleaseDate" class="form-label"></label>
+                                <input asp-for="ReleaseDate"
+                                       type="date"
+                                       class="form-control" />
+                                <span asp-validation-for="ReleaseDate"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="GenreID" class="form-label"></label>
+                                <select asp-for="GenreID"
+                                        asp-items="ViewBag.GenreID"
+                                        class="form-select">
+                                    <option value="">-- Chọn thể loại --</option>
+                                </select>
+                                <span asp-validation-for="GenreID"
+                                      class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <div class="movie-form-section-title mt-3">
+                            <span>02</span>
+                            Giá bán và xếp hạng
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Price" class="form-label"></label>
+
+                                <div class="input-group">
+                                    <input asp-for="Price"
+                                           type="number"
+                                           min="5000"
+                                           step="1000"
+                                           class="form-control"
+                                           placeholder="Ví dụ: 50000" />
+                                    <span class="input-group-text">VNĐ</span>
+                                </div>
+
+                                <span asp-validation-for="Price"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Rated" class="form-label"></label>
+
+                                <div class="input-group">
+                                    <input asp-for="Rated"
+                                           type="number"
+                                           min="1"
+                                           max="5"
+                                           step="0.1"
+                                           class="form-control"
+                                           placeholder="Ví dụ: 4.5" />
+                                    <span class="input-group-text">/ 5</span>
+                                </div>
+
+                                <span asp-validation-for="Rated"
+                                      class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COT ANH -->
+                    <div class="col-lg-5">
+
+                        <div class="movie-form-section-title">
+                            <span>03</span>
+                            Hình ảnh poster
+                        </div>
+
+                        <div class="movie-upload-box">
+
+                            <div class="movie-upload-preview">
+                                <div class="movie-upload-placeholder"
+                                     id="posterPlaceholder">
+                                    <div class="movie-upload-symbol">▧</div>
+                                    <strong>Poster phim</strong>
+                                    <span>Hình ảnh sẽ hiển thị tại đây</span>
+                                </div>
+
+                                <img id="posterPreview"
+                                     src=""
+                                     alt="Xem trước poster"
+                                     style="display: none;" />
+                            </div>
+
+                            <label asp-for="PictureUpload"
+                                   class="form-label mt-3"></label>
+
+                            <input asp-for="PictureUpload"
+                                   type="file"
+                                   accept=".jpg,.jpeg,.png,.gif,.webp"
+                                   class="form-control"
+                                   id="posterInput" />
+
+                            <span asp-validation-for="PictureUpload"
+                                  class="text-danger"></span>
+
+                            <div class="movie-upload-note">
+                                <strong>Định dạng hỗ trợ</strong>
+                                <p>JPG, JPEG, PNG, GIF, WEBP</p>
+                                <p>Dung lượng tối đa: 5 MB</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BUTTON -->
+                <div class="movie-create-actions">
+
+                    <button type="submit" class="btn movie-save-btn">
+                        Lưu phim
+                    </button>
+
+                    <a asp-action="Index" class="btn movie-cancel-btn">
+                        Hủy bỏ
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="movie-create-note">
+        <span>ⓘ</span>
+        Hãy kiểm tra thông tin và hình ảnh trước khi lưu phim.
+    </div>
+
+</div>
+
+<style>
+    .movie-create-page {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    /* HEADING */
+    .movie-create-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .movie-create-label {
+        color: #b98723;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 6px;
+    }
+
+    .movie-create-heading h1 {
+        color: #101522;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .movie-create-heading p {
+        color: #7b8492;
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .movie-back-link {
+        color: #101522;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 15px;
+        background: #ffffff;
+        border: 1px solid #e1e4ea;
+        border-radius: 7px;
+    }
+
+    .movie-back-link:hover {
+        background: #fff5dc;
+        color: #805d13;
+    }
+
+    /* CARD */
+    .movie-create-card {
+        background: #ffffff;
+        border: 1px solid #e7e9ee;
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px rgba(16, 21, 34, 0.05);
+    }
+
+    .movie-create-card-header {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 20px 25px;
+        background: #101522;
+        color: #ffffff;
+    }
+
+    .movie-create-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        background: #e8b84b;
+        color: #101522;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    .movie-create-card-header h5 {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 3px;
+    }
+
+    .movie-create-card-header span {
+        color: #b9c0ce;
+        font-size: 12px;
+    }
+
+    .movie-create-card-body {
+        padding: 28px;
+    }
+
+    /* SECTION */
+    .movie-form-section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #101522;
+        font-size: 14px;
+        font-weight: 800;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid #eceef2;
+    }
+
+    .movie-form-section-title span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 27px;
+        height: 27px;
+        border-radius: 6px;
+        background: #fff3d3;
+        color: #a5791d;
+        font-size: 11px;
+    }
+
+    /* FORM */
+    .movie-create-card .form-label {
+        color: #30394b;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .movie-create-card .form-control,
+    .movie-create-card .form-select {
+        min-height: 43px;
+        border: 1px solid #dfe3e9;
+        border-radius: 7px;
+        font-size: 13px;
+        box-shadow: none;
+    }
+
+    .movie-create-card textarea.form-control {
+        min-height: auto;
+        resize: vertical;
+    }
+
+    .movie-create-card .form-control:focus,
+    .movie-create-card .form-select:focus {
+        border-color: #e8b84b;
+        box-shadow: 0 0 0 3px rgba(232, 184, 75, 0.13);
+    }
+
+    .movie-create-card .input-group-text {
+        background: #f5f6f9;
+        color: #697386;
+        border-color: #dfe3e9;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* UPLOAD */
+    .movie-upload-box {
+        padding: 17px;
+        background: #fafbfc;
+        border: 1px solid #e7e9ee;
+        border-radius: 10px;
+    }
+
+    .movie-upload-preview {
+        height: 300px;
+        overflow: hidden;
+        border: 1px dashed #cbd1dc;
+        border-radius: 8px;
+        background: #f0f2f6;
+    }
+
+    .movie-upload-placeholder {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        color: #929aaa;
+    }
+
+    .movie-upload-symbol {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        background: #e7eaf0;
+        color: #a5791d;
+        font-size: 30px;
+    }
+
+    .movie-upload-placeholder strong {
+        color: #424b5a;
+        font-size: 14px;
+    }
+
+    .movie-upload-placeholder span {
+        font-size: 11px;
+    }
+
+    .movie-upload-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #101522;
+    }
+
+    .movie-upload-note {
+        margin-top: 14px;
+        padding: 12px;
+        background: #fff5dc;
+        border-radius: 7px;
+    }
+
+    .movie-upload-note strong {
+        display: block;
+        color: #805d13;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .movie-upload-note p {
+        color: #8b7138;
+        font-size: 11px;
+        margin-bottom: 3px;
+    }
+
+    /* ACTIONS */
+    .movie-create-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        border-top: 1px solid #eceef2;
+        margin-top: 25px;
+        padding-top: 22px;
+    }
+
+    .movie-save-btn {
+        background: #101522;
+        border: 1px solid #101522;
+        color: #ffffff;
+        min-width: 125px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .movie-save-btn:hover {
+        background: #26334b;
+        border-color: #26334b;
+        color: #ffffff;
+    }
+
+    .movie-cancel-btn {
+        background: #f0f1f4;
+        border: 1px solid #e0e3e9;
+        color: #424b5a;
+        min-width: 100px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .movie-cancel-btn:hover {
+        background: #e2e5eb;
+        color: #101522;
+    }
+
+    /* NOTE */
+    .movie-create-note {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 15px;
+        color: #7b8492;
+        font-size: 12px;
+    }
+
+    .movie-create-note span {
+        color: #b98723;
+        font-size: 16px;
+    }
+
+    /* RESPONSIVE */
+    @@media (max-width: 767.98px) {
+        .movie-create-heading h1 {
+            font-size: 24px;
+        }
+
+        .movie-create-card-body {
+            padding: 18px;
+        }
+
+        .movie-upload-preview {
+            height: 270px;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .movie-create-heading {
+            align-items: flex-start;
+        }
+
+        .movie-back-link {
+            width: 100%;
+            text-align: center;
+        }
+
+        .movie-create-card-header {
+            padding: 16px;
+        }
+
+        .movie-create-card-body {
+            padding: 15px;
+        }
+
+        .movie-upload-preview {
+            height: 240px;
+        }
+
+        .movie-create-actions .btn {
+            flex: 1;
+        }
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.getElementById("posterInput");
+            const preview = document.getElementById("posterPreview");
+            const placeholder = document.getElementById("posterPlaceholder");
+
+            if (input) {
+                input.addEventListener("change", function () {
+                    const file = this.files[0];
+
+                    if (file) {
+                        const allowedTypes = [
+                            "image/jpeg",
+                            "image/png",
+                            "image/gif",
+                            "image/webp"
+                        ];
+
+                        if (!allowedTypes.includes(file.type)) {
+                            alert("Vui lòng chọn ảnh JPG, JPEG, PNG, GIF hoặc WEBP.");
+                            this.value = "";
+                            preview.style.display = "none";
+                            placeholder.style.display = "flex";
+                            return;
+                        }
+
+                        if (file.size > 5 * 1024 * 1024) {
+                            alert("Dung lượng ảnh không được vượt quá 5 MB.");
+                            this.value = "";
+                            preview.style.display = "none";
+                            placeholder.style.display = "flex";
+                            return;
+                        }
+
+                        const reader = new FileReader();
+
+                        reader.onload = function (e) {
+                            preview.src = e.target.result;
+                            preview.style.display = "block";
+                            placeholder.style.display = "none";
+                        };
+
+                        reader.readAsDataURL(file);
+                    } else {
+                        preview.style.display = "none";
+                        placeholder.style.display = "flex";
+                    }
+                });
+            }
+        });
+    </script>
+}
